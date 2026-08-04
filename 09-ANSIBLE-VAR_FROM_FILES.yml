@@ -1,0 +1,9 @@
+- name: Var from files
+  hosts: frontend
+  become: yes
+  vars_files:
+  - 08-Ansible_var-file.yml
+  tasks:
+  - name: print course information
+    ansible.builtin.debug:
+      msg: "Course name is {{COURSE}}, variables are from {{NAME}}, {{DURATION}}"

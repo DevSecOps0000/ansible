@@ -1,0 +1,9 @@
+- name: gathering facts
+  hosts: local
+  connection: local
+  become: true
+  tasks:
+  - name: facts
+    ansible.builtin.debug:
+      msg: "{{ansible_facts}}"
+      

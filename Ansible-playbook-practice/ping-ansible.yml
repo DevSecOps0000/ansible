@@ -1,0 +1,14 @@
+- name: ping the server
+  hosts:  frontend
+  become: no
+  vars_prompt:  
+  - name: username
+    prompt: What is your username
+    private: no
+  - name: passowrd
+    prompt: Enter your password
+    private:  yes
+  tasks:  
+  - name: ping
+    ansible.builtin.ping:
+  

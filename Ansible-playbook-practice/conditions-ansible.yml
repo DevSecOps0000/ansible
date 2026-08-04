@@ -1,0 +1,13 @@
+- name: when condition
+  hosts: local
+  become: no
+  connection: local
+  vars: 
+     number: 12
+     NUMBER: 5
+  tasks:
+  - name: Executing when condition
+    ansible.builtin.debug:
+      msg: "the given {{number}} is less than 10"
+    when: NUMBER < 10
+

@@ -1,0 +1,26 @@
+- name: To create an Ec2 instance with domain name
+  hosts: local
+  connection: local
+  vars:
+    image: "ami-0220d79f3f480ecf5"
+    sg_id: "sg-09f4816e44445fc4a"
+    zone_id: "Z0012845M66EHJCGWW73"
+    domain_name: "nwin.space"
+    instances:
+      - mongodb
+  tasks:
+  - name: creation of ec2-instance
+    amazon.aws.ec2_instance:
+      name: "{{item}}"
+      instance_type: t3.micro
+      security_group: "{{sg_id}}"
+      image_id: "{{image}}"
+      tags:
+        name: "{{item}}"
+    loop: "{{instances}}"
+    register: ec2_output
+
+
+  - name: print the ec2_user output
+    ansible.builtin.debug:
+      msg: "{{ ec2_output }}"

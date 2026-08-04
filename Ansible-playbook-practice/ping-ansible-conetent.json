@@ -1,0 +1,25 @@
+[
+    {
+        "become": false,
+        "hosts": "frontend",
+        "name": "ping the server",
+        "tasks": [
+            {
+                "ansible.builtin.ping": null,
+                "name": "ping"
+            }
+        ],
+        "vars_prompt": [
+            {
+                "name": "username",
+                "private": false,
+                "prompt": "What is your username"
+            },
+            {
+                "name": "passowrd",
+                "private": true,
+                "prompt": "Enter your password"
+            }
+        ]
+    }
+]

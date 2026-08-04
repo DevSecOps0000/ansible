@@ -1,0 +1,7 @@
+- name: "ping the server"
+  hosts: frontend #as defined in the inventory.
+  tasks:
+    - name: "try pinging the server"
+      ansible.builtin.ping:
+        
+

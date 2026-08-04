@@ -1,0 +1,22 @@
+- name: Disable, stop adn remove the package
+  hosts:  frontend
+  become: yes
+  vars_prompt:  
+  - name: username
+    prompt: enter username
+    private: no
+  - name: password
+    prompt: enter password
+    private:  yes
+  tasks:  
+  - name: Disable and stop the service
+    systemd:
+      name: nginx
+      enabled: no
+      state: stopped
+  - name: Delete the service package
+    dnf:
+      name: nginx
+      state: absent
+
+

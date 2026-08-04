@@ -1,0 +1,23 @@
+- name: Install, start and enable the service
+  hosts:  frontend
+  become: yes
+  vars_prompt:  
+  - name: username
+    prompt: Enter your name
+    private:  no
+  - name: password
+    prompt: Enter password
+    private:  yes
+
+  tasks:  
+  - name: Install nginx package  
+    ansible.builtin.package:
+      name: nginx
+      state: present 
+
+  - name: start and enable nginx package
+    ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: true
+

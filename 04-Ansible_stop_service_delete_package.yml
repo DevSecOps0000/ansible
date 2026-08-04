@@ -1,0 +1,14 @@
+- name: stop nginx service and delete the package
+  hosts:  frontend
+  become: yes
+  tasks:
+  - name: stop the nginx service
+    ansible.builtin.service:
+      name: nginx
+      state: stopped
+      enabled: no
+
+  - name: enable the nginx service
+    ansible.builtin.package:
+      name: nginx
+      state: absent

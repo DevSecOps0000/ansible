@@ -1,0 +1,17 @@
+- name: vars from tasks
+  hosts: frontend
+  become: true
+  vars_prompt:  
+  - name: username
+    prompt: Enter username
+    private: false
+  - name: password
+    prompt: Enter password
+    private: true
+  tasks:
+  - name: vars from tasks
+    vars:
+      name: ARJUN
+      village: HYDERABED
+    ansible.builtin.debug:
+      msg: "Hi, My name is {{name}}, I am from {{village}}"

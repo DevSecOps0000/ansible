@@ -1,0 +1,15 @@
+- name: "install nginx; start and enable nginx"
+  hosts: frontend
+  become: yes
+  tasks: 
+  - name: "nginx installation"
+    dnf:
+      name: nginx
+      state: installed
+
+  - name: "start and enable the service"
+    systemd:
+      name: nginx
+      state: started
+      enabled: yes
+

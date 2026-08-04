@@ -1,0 +1,129 @@
+📝 General Best Practices
+Always start playbooks with - name: and hosts:.
+
+Keep tasks descriptive with meaningful name fields.
+
+Align module parameters under the module name with proper indentation.
+
+Use register + debug if you want to display custom outputs from modules.
+
+Validate your YAML with ansible-playbook --syntax-check before running.
+
+####1
+
+YAML is whitespace-sensitive. Always use spaces, never tabs.
+
+Each nested level should be indented consistently (commonly 2 spaces).
+
+Example:
+
+
+tasks:
+  - name: Install nginx
+    ansible.builtin.package:
+      name: nginx
+      state: present
+
+
+
+####2
+
+Keys and Values
+Keys must be unique within the same mapping.
+
+If you repeat a key (like name twice under vars_prompt), only the last one is kept.
+
+Use lists (-) when you need multiple items under the same key.
+
+vars_prompt:
+  - name: username
+    prompt: Enter your name
+    private: no
+  - name: password
+    prompt: Enter password
+    private: yes
+
+
+####3
+
+state vs status
+state is the correct parameter in Ansible modules. It defines the desired condition:
+
+present / absent for packages
+installed / removed for packages
+
+started / stopped for services
+
+status is not a valid parameter in most modules. Avoid using it.
+
+✅ Booleans (true/false vs yes/no)
+YAML accepts both true/false and yes/no as booleans.
+
+Best practice: use true/false for clarity and consistency.
+
+Avoid quotes around them ("true" becomes a string, not a boolean).
+
+
+📌 Variable Precedence (important!)
+Ansible has a well-defined hierarchy. If the same variable is defined in multiple places, the one with higher precedence wins.
+
+From lowest → highest (simplified):
+
+Role defaults (defaults/main.yml)
+
+Inventory variables (group_vars, host_vars)
+
+Play vars (vars: in playbook)
+
+Task vars (vars: inside a task)
+
+Block vars
+
+vars_prompt
+
+Registered vars (from task results)
+
+Extra vars (-e on CLI) → highest precedence
+
+So if you define app_name in both inventory and with -e, the CLI value wins.
+
+
+
+####ADHOC_COMMANDS
+
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m ping
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m ping
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 01_Anisble_ping.yaml 
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m dnf -a "name=nginx state=latest enabled=yes" --become
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m dnf -a "name=nginx state=latest" --become
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -b -m dnf -a "name=nginx state=latest" 
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -b -m service -a "name=nginx state=started enabled=yes" 
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -b -m service -a "name=nginx state=stopped enabled=no" 
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -b -m dnf -a "name=nginx state=absent" 
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 02-Ansible_Service_Installation.yaml --become
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 02-Ansible_Service_Installation.yaml --become
+ansible all -i 172.31.45.141, -e ansible_user=ec2-user -e ansible_password=DevOps321 -b -m dnf -a "name=nginx state=absent" 
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 03-Ansible_nginx_installation_without_modules.yml 
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 03-Ansible_nginx_installation_without_modules.yml 
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 03-Ansible_nginx_installation_without_modules.yml 
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 04-Ansible_stop_service_delete_package.yml 
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 03-Ansible_nginx_installation_without_modules.yml 
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 05-Ansible_stop-service_remove-package_without-ansible.builtin.yml 
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 11-Ansible_var-from-inventory.yml 
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m ping
+nsible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m dnf -a "name=nginx state=removed" --become
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m ping
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 01_Anisble_ping.yaml 
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m ping
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m dnf "name=nginx state=present" --become
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m dnf -a "name=nginx state=present" --become
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m service -a "name=nginx state=started" --become
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m service -a "name=nginx state=started enabled=yes" --become
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m service -a "name=nginx state=stopped enabled=no" --become
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m dnf -a "name=nginx state=removed" --become
+ansible all -i 172.31.36.202, -e ansible_user=ec2-user -e ansible_password=DevOps321 -m ping
+ansible-playbook -i inventory.ini -e ansible_user=ec2-user -e ansible_password=DevOps321 01_Anisble_ping.yaml 
+history |grep -i ansible_user
+history |grep -i ansible_user >> Important_yaml-Notes 
+history | awk '{$1=""; print substr($0,2)}' | grep -i ansible_user >> Important_yaml-Notes
+grep -i ansible_user ~/.bash_history 

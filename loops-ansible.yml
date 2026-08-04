@@ -1,0 +1,16 @@
+- name: Loops for repetitive tasks
+  hosts: local
+  connection: local
+  become: no
+  tasks:
+  - name: To understand loops
+    ansible.builtin.debug:
+      msg: "My name is {{item}}"
+    loop:
+      - naveen
+      - arjuna
+      - savyasaachi
+      - Dhananjaya
+
+     
+

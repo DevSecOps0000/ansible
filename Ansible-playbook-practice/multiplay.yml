@@ -1,0 +1,29 @@
+- name: play at inv level
+  hosts: frontend
+  become: no
+  tasks:
+  - name: inv play - task1
+    ansible.builtin.debug:
+      msg: "My name is {{COURSE}}"
+  - name: inv play - task2
+    ansible.builtin.debug:
+      msg: "My age is {{DURATION}}"
+
+- name: play at task level-var
+  hosts: local
+  connection: local
+  become: no
+  tasks:  
+  - name: play at task level-var-task01
+    vars:
+      name: ARJUNA
+      age: 24
+    ansible.builtin.debug:
+      msg: "My name is {{NAME}}, and my age is {{age}}"
+  - name: play at task level-var-task02
+    vars:
+      name: SAVYASAACHI
+      age: 10000
+    ansible.builtin.debug:
+      msg: "My name is {{NAME}}, and my age is {{age}}"
+

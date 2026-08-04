@@ -1,0 +1,29 @@
+- name: Check all service statuses
+  hosts: all
+  become: yes
+  tasks:
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Show MongoDB status
+      debug:
+        msg: "MongoDB: {{ ansible_facts.services['mongod.service'].state | default('not installed') }}"
+      when: inventory_hostname == "mongodb.nwin.space"
+
+    - name: Show MySQL status
+      debug:
+        msg: "MySQL: {{ ansible_facts.services['mysqld.service'].state | default('not installed') }}"
+      when: inventory_hostname == "mysql.nwin.space"
+
+    - name: Show Redis status
+      debug:
+        msg: "Redis: {{ ansible_facts.services['redis.service'].state | default('not installed') }}"
+      when: inventory_hostname == "redis.nwin.space"
+
+    - name: Show RabbitMQ status
+      debug:
+        msg: "RabbitMQ: {{ ansible_facts.services['rabbitmq-server.service'].state | default('not installed') }}"
+      when: inventory_hostname == "rabbitmq.nwin.space"
+
+    # Repeat for catalogue, cart, user, shipping, payment, nginx
+

@@ -1,0 +1,142 @@
+- name: functions in Ansible
+  hosts: local
+  connection: local
+  tasks:
+  - name: default variable
+    ansible.builtin.debug:
+      msg: "Hello {{ name | default('Naveen') }}"    ### It will take default as Naveen if no variable is defined anywhere
+
+- name: string to list
+  hosts: local
+  connection: local
+  vars:
+  - technologies: Linux, shell, Devops, Ansinle, Python #String
+
+  tasks: 
+  - name: String to list variable 
+    ansible.builtin.debug:
+      msg: "Technologies are {{ technologies | split (',') }}"
+
+
+- name: dictionary or map to lists
+  hosts: local
+  connection: local
+  vars:
+    tags: ## dictionary == map
+      application: gitlab
+      environment: development
+  tasks:
+  - name: convert dictionary or map to lists
+    ansible.builtin.debug:
+      msg: "application is {{ tags | dict2items }}"
+
+- name: lists to dictionary or maps
+  hosts: local
+  connection: local
+  vars:
+   list:  
+   - key: application
+     value: gitlab
+   - key: environmnt
+     value: developement 
+  tasks:
+  - name: convert list of objects into dictionary or map
+    ansible.builtin.debug:
+      msg: "Hello! {{list | items2dict }}"
+
+#### read YAML and take it into the variable
+- name: read YAML and take it into the variable
+  hosts: local
+  connection: local
+
+  tasks:
+    - name: store YAML content into a variable
+      ansible.builtin.set_fact:
+        ping_yaml: "{{ lookup('file', 'ping-ansible.yml') | from_yaml }}"
+
+    - name: verify loaded YAML
+      ansible.builtin.debug:
+        var: ping_yaml
+
+- name: convert yaml to json
+  hosts: lcoal
+  connection: local
+  tasks: 
+  - name: convert yaml to json
+    ansible.builtin.debug:
+      msg: " json {{ ping_yaml | to_nice_json }} "
+- name: save json format conetent to a file
+  hosts: local
+  connection: local
+  tasks: 
+  - name: save json format conetent to a file
+    ansible.builtin.copy:
+     dest: ./ping-ansible-conetent.json
+     content: "{{ping_yaml | to_nice_json}}"
+
+- name: convert into upper case
+  hosts: local
+  connection: local
+  vars: 
+    name: naveenkumar
+    gmail: NAVEEN.KUMAR@gmail.COM
+  tasks: 
+  - name: make upper case
+    ansible.builtin.debug: 
+      msg: "{{ name | upper}}"
+  
+- name: convert into lower case
+  hosts: local
+  connection: local
+  vars:
+    name: naveenkumar
+    gmail: NAVEEN.KUMAR@gmail.COM
+  tasks:
+  - name: make lower case
+    ansible.builtin.debug:
+      msg: "{{ gmail | lower}}"
+
+- name: validate if the IP is correct or not
+  hosts: local
+  connection: local
+  vars: 
+    IP: "177772.24.1277.4"
+  tasks: 
+  - name: To validate IP
+    ansible.builtin.debug:
+      msg: "{{ IP | ansible.utils.ipv4 }}"
+
+- name: shell module
+  hosts: local
+  connection: local
+  tasks: 
+  - name: shell module
+    ansible.builtin.shell: cat /etc/passwd |grep -i root
+    register: shell_output
+
+- name: print shell module output
+  hosts: local
+  connection: local
+  tasks:
+  - name: to make shell module output
+    ansible.builtin.debug:
+      msg: "My name is {{shell_output}}"
+
+- name: command module
+  hosts: local
+  connection: local
+  tasks:
+  - name: to make comand module
+    ansible.builtin.command: ll /etc/passwd |grep -i root
+    register: command_output
+
+- name: print command module output
+  hosts: local
+  connection: local
+  tasks:
+  - name: to make comand module output
+    ansible.builtin.debug:
+      msg: "My name is {{command_output}}"
+
+
+

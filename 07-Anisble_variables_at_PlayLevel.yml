@@ -1,0 +1,13 @@
+- name: Play level variables
+  hosts: frontend
+  become: yes
+  vars:
+    Name: Naveenkumar
+    Course: Devops
+    Duration: 4 Months
+  tasks: 
+    - name: Play variables
+      ansible.builtin.debug:
+        msg: "Name of Student is: {{Name}}, Course is: {{Course}}, Duration is: {{Duration}}"
+        msg: "COURSE IS {{ Course }}, STUDENT NAME IS {{ Name }}, DURATION IS {{ Duration }}"
+

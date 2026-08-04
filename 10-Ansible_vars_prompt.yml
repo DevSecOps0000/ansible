@@ -1,0 +1,15 @@
+- name: Variable from prompt
+  hosts: frontend
+  vars_prompt:
+  - name: username
+    prompt: what is your username?
+    private: false
+  - name: password
+    prompt: what is your password?
+    private: true
+
+  tasks:
+   - name: variables from prompt
+     ansible.builtin.debug:
+       msg: "Hello, username is {{username}}, password is {{password}}"
+

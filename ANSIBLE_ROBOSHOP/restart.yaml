@@ -1,0 +1,70 @@
+- name: Restart all Roboshop services
+  hosts: all
+  become: yes
+  tasks:
+    - name: Restart MongoDB
+      ansible.builtin.service:
+        name: mongod
+        state: restarted
+      when: inventory_hostname == "mongodb.nwin.space"
+
+    - name: Restart MySQL
+      ansible.builtin.service:
+        name: mysqld
+        state: restarted
+      when: inventory_hostname == "mysql.nwin.space"
+
+    - name: Restart Redis
+      ansible.builtin.service:
+        name: redis
+        state: restarted
+      when: inventory_hostname == "redis.nwin.space"
+
+    - name: Restart RabbitMQ
+      ansible.builtin.service:
+        name: rabbitmq-server
+        state: restarted
+      when: inventory_hostname == "rabbitmq.nwin.space"
+
+    - name: Restart Catalogue
+      ansible.builtin.service:
+        name: catalogue
+        state: restarted
+      when: inventory_hostname == "catalogue.nwin.space"
+
+    - name: Restart Cart
+      ansible.builtin.service:
+        name: cart
+        state: restarted
+      when: inventory_hostname == "cart.nwin.space"
+
+    - name: Restart User
+      ansible.builtin.service:
+        name: user
+        state: restarted
+      when: inventory_hostname == "user.nwin.space"
+
+    - name: Restart Shipping
+      ansible.builtin.service:
+        name: shipping
+        state: restarted
+      when: inventory_hostname == "shipping.nwin.space"
+
+    - name: Restart Payment
+      ansible.builtin.service:
+        name: payment
+        state: restarted
+      when: inventory_hostname == "payment.nwin.space"
+
+    - name: Restart Frontend
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+      when: inventory_hostname == "frontend.nwin.space"
+
+    - name: Restart Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+      when: inventory_hostname == "nginx.nwin.space"
+

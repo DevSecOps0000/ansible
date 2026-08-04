@@ -1,0 +1,15 @@
+- name: variables from inventory
+  hosts: frontend
+  become: no
+  vars_prompt:
+  - name: username
+    prompt: enter login name
+    private: false
+  - name: password
+    prompt: enetr passwprd
+    private: true
+
+  tasks:
+  - name: vars from inv file
+    ansible.builtin.debug:
+      msg: "My name is {{ NAME }}, I am learning {{ COURSE }} for the last {{ DURATION }}"

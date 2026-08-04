@@ -1,0 +1,8 @@
+- name: To make defining a variable mandatory
+  hosts: local
+  connection: local
+  tasks:
+  - name: mandatory variable 
+    ansible.builtin.debug:
+      msg: "{{ NAME | mandatory }}"
+

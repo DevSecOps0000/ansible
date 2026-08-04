@@ -1,0 +1,23 @@
+- name: PLAY_01
+  hosts: frontend
+  become: yes
+  tasks:
+  - name: PLAY 01 AND TASKS 01
+    ansible.builtin.debug:
+      msg: this is PLAY 01 AND TASKS 01
+  
+  - name: PLAY 01 AND TASKS 02
+    ansible.builtin.debug:
+      msg: this is PLAY 01 AND TASKS 02
+      
+- name: PLAY_02
+  hosts: frontend
+  become: yes
+  tasks:  
+  - name: PLAY 02 AND TASKS 01
+    ansible.builtin.debug:
+      msg: this is PLAY 02 AND TASKS 01
+  
+  - name: PLAY 02 AND TASKS 02
+    ansible.builtin.debug:
+      msg: this is PLAY 02 AND TASKS 02

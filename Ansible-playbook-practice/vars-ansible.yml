@@ -1,0 +1,18 @@
+- name: variables at playlevel
+  hosts: frontend
+  become: yes
+  vars_prompt:
+  - name: username
+    prompt: Enter username
+    private: 0
+  - name: password
+    prompt: Enter password
+    private: 1
+  vars: 
+  - name: naveen
+    village: kurnool
+  tasks:
+  - name: print variales from files
+    ansible.builtin.debug:
+      msg: "Hello!{{name}}, how is everyone in {{village}}"
+

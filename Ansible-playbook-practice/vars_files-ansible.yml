@@ -1,0 +1,17 @@
+- name: vars from files
+  hosts: frontend
+  become: true
+  vars_files:
+  -  key-variables.yml
+  vars_prompt:  
+  - name: username
+    prompt: Enteer username
+    private: false
+
+  - name: password
+    prompt: Enter password
+    private: true
+  tasks:
+  - name: variables from file
+    ansible.builtin.debug:
+      msg: "Hi My Name Is {{name}}, I am from {{village}}"

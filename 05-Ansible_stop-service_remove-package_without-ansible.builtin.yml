@@ -1,0 +1,14 @@
+- name: Stopping, disabling the service and removing the package
+  hosts: frontend
+  become: yes
+  tasks: 
+  - name: Stop and disable the nginx service
+    systemd:
+      name: nginx
+      state: stopped
+      enabled: no
+
+  - name: Remove the package
+    dnf:
+      name: nginx
+      state: absent

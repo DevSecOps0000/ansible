@@ -1,0 +1,15 @@
+- name: Install Packages
+  hosts:  local
+  connection: local
+  become: true
+  tasks:
+    - name: Install or remove packages
+      dnf:  
+        name: "{{item.name}}"
+        state: "{{item.state}}"
+      loop: 
+      - { name: "nginx", state: "latest" }
+      - { name: "sysstat", state: "latest" }
+      - { name: "zip", state: "latest" }
+    
+  
