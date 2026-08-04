@@ -1,0 +1,6 @@
+- name: cleaning the cache
+  hosts: all
+  become: yes
+  tasks:
+  - name: patching the server
+    ansible.builtin.shell: dnf check-update

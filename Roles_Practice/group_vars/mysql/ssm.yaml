@@ -1,0 +1,1 @@
+MYSQL_ROOT_PASSWORD: "{{ lookup('amazon.aws.aws_ssm', '/Ansible_Practice/mysql/mysql_root_password', 'region=us-east-1', decrypt=True ) }}"

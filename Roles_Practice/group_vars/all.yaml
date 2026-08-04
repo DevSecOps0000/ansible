@@ -1,0 +1,9 @@
+MONGODB_HOST: mongodb.nwin.space
+REDIS_HOST: redis.nwin.space
+CATALOGUE_HOST: catalogue.nwin.space
+CART_HOST: cart.nwin.space
+USER_HOST: user.nwin.space
+RABBITMQ_HOST: rabbitmq.nwin.space
+MYSQL_HOST: mysql.nwin.space
+SHIPPING_HOST: shipping.nwin.space
+PAYMENT_HOST: payment.nwin.space

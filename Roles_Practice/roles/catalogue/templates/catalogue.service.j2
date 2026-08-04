@@ -1,0 +1,14 @@
+[Unit]
+Description = "{{ component }} Service"
+
+[Service]
+User=roboshop
+Environment=MONGO=true
+// highlight-start
+Environment=MONGO_URL="mongodb://mongodb.nwin.space:27017/{{ component }}"
+// highlight-end
+ExecStart=/bin/node /app/server.js
+SyslogIdentifier={{ component }}
+
+[Install]
+WantedBy=multi-user.target
